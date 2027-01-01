@@ -42,7 +42,7 @@ func TestBackup(t *testing.T) {
 	_, err = file.Write([]byte("abc"))
 	assert.NoErr(t, err)
 
-	id, err := age.GenerateX25519Identity()
+	id, err := age.GenerateHybridIdentity()
 	assert.NoErr(t, err)
 
 	// do backup
