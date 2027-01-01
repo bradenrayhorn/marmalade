@@ -35,7 +35,7 @@ func encryptAndBackup(s3config s3.Config, schedule marmalade.RetentionSchedule, 
 }
 
 func encrypt(agePublicKey, filePath, workingDir string) (string, error) {
-	recipient, err := age.ParseX25519Recipient(agePublicKey)
+	recipient, err := age.ParseHybridRecipient(agePublicKey)
 	if err != nil {
 		return "", fmt.Errorf("age identity: %w", err)
 	}
